@@ -365,7 +365,7 @@ def process_invoice(uploaded_file: Any, batch_id: str) -> dict:
             if is_pdf
             else f"🔍 Running OCR: {file_name}"
         )
-        with st.spinner(ocr_msg):
+        with st.spinner(f"🔍 Running OCR: {file_name}"):
             ocr_text, ocr_document, page_count, document_type = _run_ocr(file_bytes, file_name)
 
         duplicate_context, existing_hashes = _pending_review_context(db)
