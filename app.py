@@ -599,6 +599,73 @@ def _update_batch_after_review(saved_state: Mapping[str, Any], status: str, invo
             return
 
 
+def _render_review_history(db: InvoiceDB) -> None:
+    st.markdown("---")
+    st.subheader("Review History")
+    st.caption("Completed human-review decisions, including rejected invoices.")
+
+    history = db.get_review_history(limit=200)
+    if not history:
+        st.info("No completed review decisions yet.")
+        return
+
+    rows = []
+    for item in history:
+        status = str(item.get("status") or "unknown")
+        decision = str(item.get("decision") or status).lower()
+        if decision in {"reject", "rejected", "rejected_by_reviewer"} or status.startswith("reject"):
+            decision_label = "Rejected"
+        elif decision in {"approve", "approved", "completed"} or status == "completed":
+            decision_label = "Approved"
+        else:
+            decision_label = decision.replace("_", " ").title()
+        reviewed_at = item.get("resumed_at") or item.get("updated_at") or item.get("created_at")
+        rows.append(
+            {
+                "File": item.get("file_name") or "Unknown document",
+                "Vendor": item.get("vendor") or "—",
+                "Invoice #": item.get("number") or "—",
+                "Date": item.get("date") or "—",
+                "Total": item.get("total") if item.get("total") is not None else "—",
+                "Currency": item.get("currency") or "—",
+                "Decision": decision_label,
+                "Review status": status.replace("_", " ").title(),
+                "Reviewed at": reviewed_at or "—",
+            }
+        )
+
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+
+    for item in history:
+        status = str(item.get("status") or "unknown")
+        raw_decision = str(item.get("decision") or status).lower()
+        if raw_decision in {"reject", "rejected", "rejected_by_reviewer"} or status.startswith("reject"):
+            decision = "Rejected"
+        elif raw_decision in {"approve", "approved", "completed"} or status == "completed":
+            decision = "Approved"
+        else:
+            decision = raw_decision.replace("_", " ").title()
+        file_name = item.get("file_name") or "Unknown document"
+        reviewed_at = item.get("resumed_at") or item.get("updated_at") or item.get("created_at")
+        with st.expander(f"{decision} — {file_name} · {reviewed_at or 'date unavailable'}"):
+            st.write(f"**Review status:** {status.replace('_', ' ').title()}")
+            st.write(f"**Review thread:** `{item.get('thread_id') or '—'}`")
+            if item.get("vendor") or item.get("number") or item.get("total") is not None:
+                st.write(
+                    {
+                        "Vendor": item.get("vendor"),
+                        "Invoice number": item.get("number"),
+                        "Date": item.get("date"),
+                        "Total": item.get("total"),
+                        "Currency": item.get("currency"),
+                    }
+                )
+            reviewer_payload = item.get("reviewer_payload")
+            if reviewer_payload:
+                st.markdown("**Saved reviewer decision / corrections**")
+                st.json(reviewer_payload)
+
+
 def _render_review_tab() -> None:
     st.header("🧑‍⚖️ Human Review Queue")
     st.caption("Review flagged fields, correct extracted values, then approve and revalidate or reject the document.")
@@ -607,6 +674,7 @@ def _render_review_tab() -> None:
 
     if not pending_reviews:
         st.success("There are no pending invoices to review.")
+        _render_review_history(db)
         return
 
     st.write(f"**{len(pending_reviews)} invoice(s) awaiting review**")
@@ -742,6 +810,8 @@ def _render_review_tab() -> None:
                 with st.expander("Source text", expanded=False):
                     st.code(str(clean_text), language="text")
 
+    _render_review_history(db)
+
 
 def _render_invoices_tab() -> None:
     st.header("📋 Processed Invoices")
@@ -751,6 +821,7 @@ def _render_invoices_tab() -> None:
     invoices = st.session_state.db.get_all_invoices(limit=1000)
     if not invoices:
         st.info("No saved invoices yet. Valid and rejected documents appear here; pending-review documents are shown in the Human Review tab.")
+        _render_review_history(st.session_state.db)
         return
 
     df = pd.DataFrame(invoices)
@@ -828,6 +899,8 @@ def _render_invoices_tab() -> None:
             if st.session_state.db.delete_invoice(int(selected_id)):
                 st.success("Invoice deleted. Its deletion event remains in the audit log.")
                 st.rerun()
+
+    _render_review_history(st.session_state.db)
 
 
 def _render_analytics_tab() -> None:
