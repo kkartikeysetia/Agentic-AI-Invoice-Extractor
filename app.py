@@ -358,7 +358,14 @@ def process_invoice(uploaded_file: Any, batch_id: str) -> dict:
             )
             return result_summary
 
-        with st.spinner(f"🔍 Running OCR: {file_name}"):
+        is_pdf = extension == ".pdf"
+        ocr_msg = (
+            f"🔍 Running OCR on PDF: {file_name} "
+            "(first run may download EasyOCR models; PDFs are slower on CPU)"
+            if is_pdf
+            else f"🔍 Running OCR: {file_name}"
+        )
+        with st.spinner(ocr_msg):
             ocr_text, ocr_document, page_count, document_type = _run_ocr(file_bytes, file_name)
 
         duplicate_context, existing_hashes = _pending_review_context(db)
@@ -954,10 +961,29 @@ def _render_analytics_tab() -> None:
             st.line_chart(timeline.groupby("date").size())
 
 
+def _get_openai_api_key() -> Optional[str]:
+    """Streamlit Cloud uses secrets; local uses .env / environment."""
+    try:
+        if "OPENAI_API_KEY" in st.secrets:
+            return str(st.secrets["OPENAI_API_KEY"])
+    except Exception:
+        pass
+    return os.getenv("OPENAI_API_KEY")
+
+
 def main() -> None:
-    if not os.getenv("OPENAI_API_KEY"):
-        st.error("⚠️ OPENAI_API_KEY not found. Please set it in your .env file.")
+    api_key = _get_openai_api_key()
+    if not api_key:
+        st.error(
+            "⚠️ OPENAI_API_KEY not found.\n\n"
+            "- **Streamlit Cloud:** App settings → Secrets → add:\n"
+            "  `OPENAI_API_KEY = \"your-key\"`\n"
+            "- **Local:** put it in a `.env` file or export it."
+        )
         st.stop()
+
+    # So InvoiceProcessingAgent (os.getenv) also sees the key
+    os.environ["OPENAI_API_KEY"] = api_key
 
     _init_session_state()
     st.markdown('<h1 class="main-header">🤖 Agentic Invoice Processor</h1>', unsafe_allow_html=True)

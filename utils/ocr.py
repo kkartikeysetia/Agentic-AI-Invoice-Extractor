@@ -44,8 +44,8 @@ class OCRReader:
         self,
         languages: Optional[list[str]] = None,
         gpu: bool = False,
-        pdf_dpi: int = 200,
-        max_pdf_pages: Optional[int] = 100,
+        pdf_dpi: int = 150,
+        max_pdf_pages: Optional[int] = 20,
     ) -> None:
         if pdf_dpi < 72:
             raise ValueError("pdf_dpi must be at least 72.")
