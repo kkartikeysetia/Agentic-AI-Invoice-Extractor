@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 import easyocr
-import fitz  # PyMuPDF
+import pymupdf as fitz
 import numpy as np
 from PIL import Image
 
