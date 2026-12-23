@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Agentic AI Invoice Extractor — simple workflow</title>
+<desc id="desc">A newcomer-friendly diagram showing invoice upload, OCR, LangGraph extraction, extracted invoice preview, nine parallel validation checks, routing to save, human review and revalidation, or invalid and duplicate outcomes, with SQLite storage and Streamlit analytics.</desc>
+<defs>
+  <linearGradient id="header" x1="0" x2="1"><stop offset="0" stop-color="#142B57"/><stop offset="1" stop-color="#493B83"/></linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFF"/><stop offset="1" stop-color="#F3F6FC"/></linearGradient>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#1B2A4A" flood-opacity="0.10"/></filter>
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#3977C9"/></marker>
+  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#15966B"/></marker>
+  <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#D97706"/></marker>
+  <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#D94C64"/></marker>
+  <style>
+    .h1{font:700 38px 'Segoe UI',Arial,sans-serif;fill:#fff}
+    .sub{font:400 18px 'Segoe UI',Arial,sans-serif;fill:#E3E9FA}
+    .step{font:700 24px 'Segoe UI',Arial,sans-serif;fill:#17233D}
+    .body{font:400 18px 'Segoe UI',Arial,sans-serif;fill:#46536D}
+    .small{font:400 15px 'Segoe UI',Arial,sans-serif;fill:#64718A}
+    .chip{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#33415F}
+    .section{font:700 25px 'Segoe UI',Arial,sans-serif;fill:#17233D}
+    .card{stroke-width:2;rx:20;filter:url(#shadow)}
+    .arrow{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</defs>
+
+<rect width="1600" height="1120" fill="url(#bg)"/>
+<rect x="35" y="25" width="1530" height="105" rx="24" fill="url(#header)"/>
+<text x="800" y="70" text-anchor="middle" class="h1">Agentic AI Invoice Extractor</text>
+<text x="800" y="101" text-anchor="middle" class="sub">From invoice upload to verified data, human review and analytics</text>
+
+<!-- Top workflow cards -->
+<g>
+  <rect x="45" y="165" width="335" height="190" class="card" fill="#EAF3FF" stroke="#8CB8F4"/>
+  <circle cx="82" cy="165" r="23" fill="#3977C9"/><text x="82" y="173" text-anchor="middle" font="700 22px Arial" fill="#fff">1</text>
+  <text x="212" y="215" text-anchor="middle" class="step">Upload invoice</text>
+  <text x="212" y="252" text-anchor="middle" class="body">User selects an image or PDF</text>
+  <text x="212" y="281" text-anchor="middle" class="body">PNG · JPG · PDF</text>
+  <text x="212" y="323" text-anchor="middle" class="small">Streamlit upload screen</text>
+
+  <rect x="425" y="165" width="335" height="190" class="card" fill="#E8FAF2" stroke="#78D5AB"/>
+  <circle cx="462" cy="165" r="23" fill="#15966B"/><text x="462" y="173" text-anchor="middle" font="700 22px Arial" fill="#fff">2</text>
+  <text x="592" y="215" text-anchor="middle" class="step">Read invoice text</text>
+  <text x="592" y="252" text-anchor="middle" class="body">OCR reads words and numbers</text>
+  <text x="592" y="281" text-anchor="middle" class="body">EasyOCR + PyMuPDF for PDFs</text>
+  <text x="592" y="323" text-anchor="middle" class="small">Produces raw text and evidence</text>
+
+  <rect x="805" y="165" width="335" height="190" class="card" fill="#F1ECFF" stroke="#B6A0F2"/>
+  <circle cx="842" cy="165" r="23" fill="#7956C8"/><text x="842" y="173" text-anchor="middle" font="700 22px Arial" fill="#fff">3</text>
+  <text x="972" y="215" text-anchor="middle" class="step">AI extracts details</text>
+  <text x="972" y="252" text-anchor="middle" class="body">LangGraph coordinates the steps</text>
+  <text x="972" y="281" text-anchor="middle" class="body">Clean OCR → extract fields as JSON</text>
+  <text x="972" y="323" text-anchor="middle" class="small">LLM helps interpret the invoice</text>
+
+  <rect x="1185" y="165" width="370" height="190" class="card" fill="#E8F8FC" stroke="#81D3E5"/>
+  <circle cx="1222" cy="165" r="23" fill="#168AA8"/><text x="1222" y="173" text-anchor="middle" font="700 22px Arial" fill="#fff">4</text>
+  <text x="1370" y="215" text-anchor="middle" class="step">Prepare invoice details</text>
+  <text x="1370" y="252" text-anchor="middle" class="body">Vendor · invoice no. · date</text>
+  <text x="1370" y="281" text-anchor="middle" class="body">Line items · tax · total · currency</text>
+  <text x="1370" y="323" text-anchor="middle" class="small">Fields are ready for validation</text>
+</g>
+
+<!-- Main arrows -->
+<path d="M382 260 H416" class="arrow" stroke="#3977C9" marker-end="url(#arrowBlue)"/>
+<path d="M762 260 H796" class="arrow" stroke="#3977C9" marker-end="url(#arrowBlue)"/>
+<path d="M1142 260 H1176" class="arrow" stroke="#3977C9" marker-end="url(#arrowBlue)"/>
+<path d="M1370 358 V397 H800 V425" class="arrow" stroke="#3977C9" marker-end="url(#arrowBlue)"/>
+
+<!-- Validation section -->
+<rect x="240" y="430" width="1120" height="190" rx="24" fill="#FFFFFF" stroke="#9EB8DE" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="286" cy="430" r="23" fill="#3977C9"/><text x="286" y="438" text-anchor="middle" font="700 22px Arial" fill="#fff">5</text>
+<text x="800" y="475" text-anchor="middle" class="section">Validate the extracted data</text>
+<text x="800" y="505" text-anchor="middle" class="small">9 independent rule-based checks run in parallel</text>
+<g>
+  <rect x="285" y="525" width="185" height="35" rx="17" fill="#EEF4FF"/><text x="377" y="548" text-anchor="middle" class="chip">Document text</text>
+  <rect x="485" y="525" width="185" height="35" rx="17" fill="#EEF4FF"/><text x="577" y="548" text-anchor="middle" class="chip">Vendor</text>
+  <rect x="685" y="525" width="185" height="35" rx="17" fill="#EEF4FF"/><text x="777" y="548" text-anchor="middle" class="chip">Invoice number</text>
+  <rect x="885" y="525" width="185" height="35" rx="17" fill="#EEF4FF"/><text x="977" y="548" text-anchor="middle" class="chip">Invoice date</text>
+  <rect x="1085" y="525" width="185" height="35" rx="17" fill="#EEF4FF"/><text x="1177" y="548" text-anchor="middle" class="chip">Currency</text>
+  <rect x="385" y="570" width="185" height="35" rx="17" fill="#F1EDFF"/><text x="477" y="593" text-anchor="middle" class="chip">Amounts</text>
+  <rect x="585" y="570" width="185" height="35" rx="17" fill="#F1EDFF"/><text x="677" y="593" text-anchor="middle" class="chip">OCR evidence</text>
+  <rect x="785" y="570" width="185" height="35" rx="17" fill="#F1EDFF"/><text x="877" y="593" text-anchor="middle" class="chip">Duplicate check</text>
+  <rect x="985" y="570" width="230" height="35" rx="17" fill="#F1EDFF"/><text x="1100" y="593" text-anchor="middle" class="chip">Suspicious total</text>
+</g>
+
+<!-- Decision -->
+<path d="M800 623 V660" class="arrow" stroke="#3977C9" marker-end="url(#arrowBlue)"/>
+<polygon points="800,655 930,715 800,775 670,715" fill="#FFF4CC" stroke="#E8B84D" stroke-width="3" filter="url(#shadow)"/>
+<text x="800" y="709" text-anchor="middle" font="700 22px 'Segoe UI',Arial" fill="#60430B">What did the</text>
+<text x="800" y="738" text-anchor="middle" font="700 22px 'Segoe UI',Arial" fill="#60430B">checks find?</text>
+
+<!-- Branch connectors -->
+<path d="M670 715 H270 V800" class="arrow" stroke="#15966B" marker-end="url(#arrowGreen)"/>
+<path d="M800 777 V800" class="arrow" stroke="#D97706" marker-end="url(#arrowOrange)"/>
+<path d="M930 715 H1325 V800" class="arrow" stroke="#D94C64" marker-end="url(#arrowRed)"/>
+
+<!-- Valid branch -->
+<rect x="45" y="805" width="440" height="175" rx="22" fill="#E8FAF2" stroke="#68C99E" stroke-width="2" filter="url(#shadow)"/>
+<text x="265" y="847" text-anchor="middle" font="700 24px 'Segoe UI',Arial" fill="#126A4F">✓ All checks pass</text>
+<text x="265" y="883" text-anchor="middle" class="step">Save invoice to SQLite</text>
+<text x="265" y="918" text-anchor="middle" class="body">Available in invoice history</text>
+<text x="265" y="948" text-anchor="middle" class="small">Included in analytics dashboard</text>
+
+<!-- HITL branch -->
+<rect x="580" y="805" width="440" height="175" rx="22" fill="#FFF3E4" stroke="#F0B15B" stroke-width="2" filter="url(#shadow)"/>
+<text x="800" y="847" text-anchor="middle" font="700 24px 'Segoe UI',Arial" fill="#97500A">Needs human review</text>
+<text x="800" y="883" text-anchor="middle" class="step">Human-in-the-Loop (HITL)</text>
+<text x="800" y="918" text-anchor="middle" class="body">Reviewer corrects, approves or rejects</text>
+<text x="800" y="948" text-anchor="middle" class="small">Corrections are checked again</text>
+
+<!-- Invalid / duplicate -->
+<rect x="1075" y="805" width="480" height="175" rx="22" fill="#FFF0F2" stroke="#E98B9A" stroke-width="2" filter="url(#shadow)"/>
+<text x="1315" y="847" text-anchor="middle" font="700 24px 'Segoe UI',Arial" fill="#A52E45">Invalid or duplicate</text>
+<text x="1315" y="883" text-anchor="middle" class="step">Show the result in the app</text>
+<text x="1315" y="918" text-anchor="middle" class="body">Display validation issues or duplicate warning</text>
+<text x="1315" y="948" text-anchor="middle" class="small">Batch status and review history are tracked</text>
+
+<!-- HITL loop -->
+<path d="M1018 892 H1050 V640 H1360 V620" class="arrow" stroke="#D97706" stroke-dasharray="10 9" marker-end="url(#arrowOrange)"/>
+<rect x="1080" y="632" width="265" height="48" rx="18" fill="#FFF4E4" stroke="#F0B15B"/>
+<text x="1212" y="662" text-anchor="middle" font="600 17px 'Segoe UI',Arial" fill="#97500A">Approve &amp; revalidate</text>
+
+<!-- Shared user interface / storage footer -->
+<rect x="45" y="1000" width="1510" height="88" rx="20" fill="#172B55"/>
+<text x="800" y="1037" text-anchor="middle" font="700 21px 'Segoe UI',Arial" fill="#FFFFFF">Streamlit displays invoice results, review queue, history and analytics</text>
+<text x="800" y="1068" text-anchor="middle" font="400 17px 'Segoe UI',Arial" fill="#DDE6FA">LangGraph = workflow  ·  EasyOCR / PyMuPDF = text reading  ·  LLM = extraction  ·  SQLite = saved invoices and review history</text>
+</svg>
