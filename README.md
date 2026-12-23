@@ -41,6 +41,20 @@ The application has four main areas:
 
 ![Agentic Invoice Extractor end-to-end architecture](assets/architecture/invoice-architecture.svg)
 
+## Screenshots
+
+### 1. Upload and Batch Processing
+
+![Upload and batch processing](assets/screenshots/01-upload-and-batch.png)
+
+### 2. Validation Evidence
+
+![Validation evidence](assets/screenshots/02-validation-evidence.png)
+
+### 3. Human Review Queue (HITL)
+
+![Human review queue](assets/screenshots/03-human-review-queue.png)
+
 ### End-to-end flow
 
 1. **Upload and intake:** Streamlit accepts PNG/JPG/JPEG/PDF files, creates a batch, calculates a SHA-256 hash, and checks for files already stored or waiting for review.
@@ -243,45 +257,6 @@ The included tests cover database migrations and CRUD behaviour, duplicate handl
 - **No LangGraph checkpointer:** human-review snapshots and decisions are stored in SQLite and the graph is invoked again in revalidation mode.
 - **SQLite on Community Cloud:** local database files are not guaranteed to survive app restarts or redeployments. Use an external managed database before relying on this for real or long-lived financial records.
 - **Human verification matters:** OCR and LLM extraction can make mistakes. The validation and review workflow reduces risk but does not replace accounting approval.
-
-## Screenshots
-
-Add real screenshots to `assets/screenshots/` using these names, then uncomment or retain the Markdown image links below.
-
-| File name                    | What to capture                                                             |
-| ---------------------------- | --------------------------------------------------------------------------- |
-| `01-upload-and-batch.png`    | Upload tab with multiple sample invoice files and batch progress/results    |
-| `02-extracted-invoice.png`   | Extracted vendor, invoice number, date, total, currency and line items      |
-| `03-validation-evidence.png` | Validation checks, warnings, field evidence and OCR confidence              |
-| `04-human-review-queue.png`  | Flagged invoice, editable fields, and approve/revalidate or reject controls |
-| `05-invoice-history.png`     | Saved invoice table and selected invoice details                            |
-| `06-analytics-dashboard.png` | Validation-status chart, totals by currency, top vendors and timeline       |
-
-### Upload and batch processing
-
-![Upload and batch processing](assets/screenshots/01-upload-and-batch.png)
-
-### Extracted invoice fields
-
-![Extracted invoice fields](assets/screenshots/02-extracted-invoice.png)
-
-### Validation and OCR evidence
-
-![Validation and OCR evidence](assets/screenshots/03-validation-evidence.png)
-
-### Human review queue
-
-![Human review queue](assets/screenshots/04-human-review-queue.png)
-
-### Invoice history
-
-![Invoice history](assets/screenshots/05-invoice-history.png)
-
-### Analytics dashboard
-
-![Analytics dashboard](assets/screenshots/06-analytics-dashboard.png)
-
----
 
 ## Future improvements
 

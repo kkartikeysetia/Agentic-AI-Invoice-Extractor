@@ -990,7 +990,36 @@ def main() -> None:
     st.markdown("**AI-powered invoice extraction with parallel validation and human review**")
     st.markdown("---")
     _render_sidebar()
+     # ---------------------------------------------------------
+    # LangGraph Workflow Architecture
+    # ---------------------------------------------------------
+    with st.expander("🧠 View Invoice Processing Workflow"):
+        try:
+            if "workflow_graph_png" not in st.session_state:
+                st.session_state.workflow_graph_png = (
+                    st.session_state.agent.graph
+                    .get_graph()
+                    .draw_mermaid_png()
+                )
 
+            st.image(
+                st.session_state.workflow_graph_png,
+                caption="Invoice Processing Agent — LangGraph Architecture",
+                use_container_width=True,
+            )
+
+        except Exception as exc:
+            st.warning("PNG rendering is unavailable. Showing Mermaid diagram instead.")
+
+            try:
+                mermaid_code = (
+                    st.session_state.agent.graph
+                    .get_graph()
+                    .draw_mermaid()
+                )
+                st.code(mermaid_code, language="text")
+            except Exception as graph_exc:
+                st.error(f"Could not generate workflow diagram: {graph_exc}")
     tab_upload, tab_invoices, tab_review, tab_analytics = st.tabs(
         ["📤 Upload & Process", "📋 View Invoices", "🧑‍⚖️ Human Review", "📊 Analytics"]
     )
